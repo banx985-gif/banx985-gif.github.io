@@ -2,33 +2,666 @@
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Banx Games, Western Australia. Find our games, game support and privacy information.">
-<title>Banx Games · Western Australia</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#071b2d;color:#fff8e7;font:1.05rem/1.55 system-ui,sans-serif}
-main{max-width:52rem;margin:auto;padding:clamp(1.5rem,6vw,4rem)}header{font-weight:750;letter-spacing:.14em;text-transform:uppercase;color:#7ff1dd;font-size:.85rem}
-h1{font-size:clamp(3rem,11vw,6rem);line-height:1;margin:.55em 0 .25em;letter-spacing:-.055em}h1 span{color:#ffd05a}
-h2{font-size:1.7rem;margin:0}p{max-width:38rem;margin:.6rem 0 1.3rem}
-a{color:#8ff3df;text-underline-offset:.25em;font-weight:650}a:focus-visible{outline:3px solid #ffd05a;outline-offset:5px}
-nav{display:flex;gap:.9rem 1.6rem;flex-wrap:wrap}.visit{display:inline-block;padding:.8rem 1.1rem;color:#071b2d;background:#ffd05a;border-radius:.45rem;text-decoration:none}
-section,footer{border-top:1px solid #486177;margin-top:2.25rem;padding-top:1.6rem}footer{font-size:.93rem}
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100d2b">
+<title>Banx Games | Western Australia</title>
+<meta name="description" content="Play Banx Games, find the Lame Gamez collection and dive into Banx Infinity, an illustrated map of 49 game worlds.">
+<link rel="canonical" href="https://banx985-gif.github.io/">
+<meta property="og:site_name" content="Banx Games">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://banx985-gif.github.io/">
+<meta property="og:title" content="Banx Games | Explore Banx Infinity">
+<meta property="og:description" content="Pick a game, meet the Lame Gamez crew or follow the lights through 49 illustrated worlds.">
+<meta property="og:image" content="https://banx985-gif.github.io/media/banx-games.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1000">
+<meta property="og:image:height" content="563">
+<meta property="og:image:alt" content="Banx Games logo surrounded by a dragon, pirate, knight, robot and racing car.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Banx Games | Explore Banx Infinity">
+<meta name="twitter:description" content="Play a game, meet the Lame Gamez crew or explore 49 illustrated worlds.">
+<meta name="twitter:image" content="https://banx985-gif.github.io/media/banx-games.jpg">
+<link rel="icon" href="media/brand.webp">
+<style>@font-face{font-family:DM;src:url(media/body.woff) format("woff");font-display:swap}
+@font-face{font-family:DM;src:url(media/strong.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:ImpactBanx;src:url(media/display.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Narrow;src:url(media/nav.woff) format("woff");font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{--night:#0a0921;--ink:#0b0820;--panel:#211b45;--aqua:#59f5fc;--gold:#ffe045;--lav:#c6c3e8;--line:#403871;--stroke:#161033;--width:1256px;color-scheme:dark}
+html{scroll-padding-top:100px;background:var(--night);-webkit-text-size-adjust:100%}
+body{margin:0;font:1rem/1.48 DM,Arial,sans-serif;color:#fff;background:radial-gradient(ellipse at 80% 6%,#29206080,transparent 60rem),#0d0b26;min-height:100vh}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+a,button,input,summary{touch-action:manipulation}
+button,summary{color:inherit;font:inherit;cursor:pointer}
+button{padding:0;border:0;background:none}
+input{font:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--aqua);outline-offset:4px}
+h1,h2,h3,p{margin:0}
+svg{width:1.3em;height:1.3em;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2;flex:none}
+img{display:block;max-width:100%}
+.wrap{width:min(var(--width),92%);margin-inline:auto}
+.skip{position:fixed;top:-100px;padding:14px;z-index:999;background:var(--ink)}
+.skip:focus{top:10px}
+header{position:sticky;z-index:20;top:0;background:#0e0a26fa;border-bottom:2px solid #3e316c;box-shadow:0 3px 15px #04001640}
+.head,nav,nav a,.help,.btn,.bar,.bar h2,.kicker,.browseHead,.search,.footLead,.footLinks,.actions,.tag,.infoLine{display:flex;align-items:center}
+.head{justify-content:space-between;height:84px;gap:1rem}
+.brand{flex:none;display:block}
+.brand img{width:82px;height:82px;mix-blend-mode:screen}
+nav{height:100%;gap:clamp(.2rem,1.1vw,1.1rem)}
+nav a,.help,.btn,.bar a,.kicker,.tag,.browseHead h1,#filters button,.meta,.footLead strong,#count{font:700 1.18rem/1.1 Narrow,Impact,sans-serif;text-transform:uppercase;letter-spacing:.025em}
+nav a{height:48px;font-size:clamp(1.1rem,1.7vw,1.4rem);padding:0 clamp(.75rem,1.65vw,1.65rem);position:relative;isolation:isolate;gap:.35rem;white-space:nowrap;color:#e6e2fc}
+nav a:before{position:absolute;inset:0;content:"";border-radius:10px;transform:skewX(-9deg);z-index:-1}
+nav [data-tab="lame-gamez"]{color:#ff8799}
+nav .infn{color:var(--aqua)}
+nav a[aria-current]{color:#100d2c}
+nav a[aria-current]:before{background:linear-gradient(#fff898,#ffcf2b 56%,#ffb81c);box-shadow:inset 0 3px #fff9c4,0 4px #b4710c,0 6px #060220}
+nav [data-tab="lame-gamez"][aria-current]{color:white;text-shadow:0 2px #7a1627}
+nav [data-tab="lame-gamez"][aria-current]:before{background:linear-gradient(#fa5661,#d52340);box-shadow:inset 0 3px #ff9094,0 4px #7f1631,0 6px #060220}
+.help{gap:6px;font-size:1.05rem;color:#d6d2f6;min-height:44px}
+.help svg{width:24px;height:24px}
+.hero{background:radial-gradient(ellipse at 25% 50%,#49278b 0%,transparent 54%),linear-gradient(115deg,#1c1143,#11163b 57%,#301970);position:relative;isolation:isolate;overflow:hidden;border-bottom:2px solid #5b4493}
+.hero:before,.band:before,.poster:before{content:"";position:absolute;inset:0;background:radial-gradient(#caa7ff32 1.3px,transparent 1.6px) 0 0/9px 9px;z-index:-1;mask-image:linear-gradient(100deg,black,transparent 49%)}
+.hero:after{content:"";position:absolute;z-index:-2;inset:0;background:repeating-conic-gradient(from -15deg at 64% 56%,#bd83ff0d 0deg 6deg,transparent 6.5deg 15deg)}
+.heroInner{display:grid;grid-template-columns:37fr 63fr;align-items:center;gap:1.8%;padding:clamp(1.25rem,2.5vw,2.1rem) 0}
+.greeting{padding:1rem 0 1.45rem 1%;position:relative}
+.kicker{font-size:1.06rem;letter-spacing:.13em;gap:.58rem;color:#94fbff}
+.kicker span{width:12px;height:12px;transform:rotate(45deg);background:var(--aqua);box-shadow:0 0 14px #38faff,inset 0 0 0 2px #bbffff}
+.greeting h1,.bar h2,.shelves span,.poster>span:first-child,#sectionTitle,#gameName{font:700 2.5rem/.98 ImpactBanx,Impact,sans-serif;text-transform:uppercase}
+.greeting h1{width:fit-content;font-size:clamp(4.5rem,7.8vw,6.75rem);letter-spacing:-.02em;line-height:.89;transform:rotate(-4deg);margin:.55rem 0 1.55rem;paint-order:stroke fill;-webkit-text-stroke:.075em var(--ink);text-shadow:0 .04em #a397eb,0 .085em var(--ink),.033em .10em var(--ink)}
+.greeting em{display:block;font-size:1.15em;color:#ffe540;font-style:normal;text-shadow:0 .04em #ff8717,0 .085em #12092c,.035em .105em #12092c}
+.greeting p,.band p{font-size:clamp(1rem,1.36vw,1.18rem);color:#f1edff;max-width:22em;line-height:1.46}
+.btn{padding:.78em 1.38em;display:inline-flex;gap:.48em;justify-content:center;background:linear-gradient(#49407d,#2e275a);box-shadow:inset 0 2px #ffffff38,0 4px #110d30,0 6px #040315;border:2px solid #655c9b;border-radius:14px;line-height:1;min-height:48px;transition:transform .15s,filter .15s}
+.btn svg{width:1.2em;height:1.2em}
+.gold{color:#201333;background:linear-gradient(#fff797,#ffe14c 39%,#ffbf21);border-color:#160e2d;box-shadow:inset 0 3px #fffec7,inset 0 -3px #ffb015,0 4px #d6750f,0 7px #0b061d;font-size:1.37rem}
+.greeting .btn,.band .btn{margin-top:1.34rem}
+.atlas{position:relative;border-radius:23px;box-shadow:0 0 0 3px #9a80fd,0 0 0 7px #211747,0 12px 0 6px #09062066,0 0 45px #844efa80;margin:6px 6px 12px;isolation:isolate}
+.picture,.picture img{display:block;width:100%;height:auto;border-radius:inherit}
+.pin{position:absolute;width:46px;height:46px;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;z-index:2}
+.pin:before,.pin:after{content:"";position:absolute;border-radius:100%}
+.pin:before{width:19px;height:19px;background:radial-gradient(circle,#fff 22%,#fff883 30%,#ffc000 68%);border:3px solid white;box-shadow:0 0 0 3px #995907,0 0 20px 6px #ffc900}
+.pin:after{width:30px;height:30px;animation:ping 2.8s ease-out var(--delay) infinite;border:2px solid #fffadd;opacity:0}
+@keyframes ping{15%{opacity:.9;transform:scale(.85)}80%{opacity:0;transform:scale(1.65)}}
+.pin span{pointer-events:none;position:absolute;bottom:103%;white-space:nowrap;background:#100a2a;border:2px solid #fdda46;color:white;padding:6px 11px;font:bold 1rem DM;border-radius:8px;opacity:0}
+.pin:focus-visible span,.pin:hover span{opacity:1}
+.pin:focus-visible,.pin:hover{z-index:4}
+.pin:hover:before{transform:scale(1.2)}
+.bar{gap:1rem;justify-content:space-between;margin:2.1rem 0 1.25rem}
+.bar h2{font-size:clamp(2rem,3.2vw,2.8rem);gap:.24em;text-shadow:0 3px #473979}
+.bar h2 svg{color:var(--gold);width:.85em;height:.85em}
+.bar a{color:var(--aqua);padding:10px 1px;display:flex;align-items:center;gap:.45rem}
+.bar a span{color:#dcd7ff;border-radius:6px;background:#332d5c;padding:4px 7px;font-size:.92rem}
+.grid,.shelves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.45rem 1.15rem}
+.tile,.shelves a{border-radius:17px;background:linear-gradient(#2c265a,#1d1a3e);border:2px solid var(--line);position:relative;display:flex;flex-direction:column;overflow:hidden;color:#fff;text-align:left;box-shadow:0 5px #07051a;transition:transform .15s,border-color .15s}
+.art{display:block;position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 30%,#514086,#23173f 80%);aspect-ratio:1.73;width:100%}
+.art img,.shelves img,.bandPic{width:100%;height:100%;object-fit:cover}
+.art img{object-position:center var(--focus,50%)}
+.tileName{font:700 clamp(1.26rem,1.75vw,1.6rem)/1.09 Narrow,sans-serif;display:block;padding:.78rem .9rem .92rem;overflow-wrap:anywhere}
+.tag{position:absolute;bottom:.55rem;left:.6rem;gap:4px;color:#fff;background:#100d2cee;border:1px solid #ffffff40;padding:.32rem .48rem;border-radius:6px;font-size:.9rem}
+.tag svg{width:1em;height:1em}
+.on{color:#171029;background:#ffdf44;border-color:#fff4ac}
+.browser{background:#4cf6ef;border-color:#cbffff}
+.live .tile{border-color:#4c427b}
+.live .tileName{font-family:ImpactBanx;text-transform:uppercase;padding-right:2.25rem}
+.live .tile:after{content:"";position:absolute;right:.9rem;bottom:1.22rem;border:8px solid transparent;border-left:13px solid var(--gold);border-right:0}
+.live .tile:last-child:after{border-left-color:var(--aqua)}
+.tile .on,.live .tag{box-shadow:0 2px 4px #0005}
+.promo,.collections{margin-top:2.75rem}
+.band{display:flex;align-items:center;isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(112deg,#4b1035,#280e3b);border-radius:21px;border:2px solid #a83a63;box-shadow:0 6px #070419;min-height:280px}
+.band:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(99deg,transparent 0%,#380e31 36%,transparent 60%);pointer-events:none}
+.bandPic{position:absolute;right:0;top:0;width:65%;z-index:-2;object-position:center 50%}
+.bandCopy{width:45%;padding:2rem 3.6% 2.45rem}
+.bandCopy img{width:min(100%,340px);transform:rotate(-5deg);filter:drop-shadow(0 3px 0 #350219);margin:-.4rem 0 .55rem}
+.bandCopy p{max-width:23rem}
+.band .btn{font-size:1.15rem}
+.shelves a{aspect-ratio:1.96}
+.shelves span{position:absolute;inset:auto 0 0;padding:20% 6% 6%;font-size:clamp(1.35rem,2.3vw,2.2rem);background:linear-gradient(transparent,#09071ef5);text-shadow:0 2px 2px #000}
+#browse{padding:2rem 0 2.5rem;min-height:64vh}
+#lameBanner{margin:0 0 2rem}
+.browseHead{justify-content:space-between;gap:1rem;flex-wrap:wrap}
+#sectionTitle{font-size:clamp(2rem,4vw,3.5rem)}
+.search{position:relative;width:min(26rem,100%)}
+.search svg{position:absolute;left:15px;pointer-events:none;color:#b7b4d4}
+#q{border:2px solid #534b85;border-radius:14px;width:100%;font-size:1rem;color:white;background:#161336;padding:13px 12px 13px 46px;min-height:49px}
+#q::placeholder{color:#c4bfdc}
+#filters{display:flex;gap:.62rem;flex-wrap:wrap;margin:1.5rem 0 1.1rem}
+#filters button{min-height:44px;padding:0 .98rem;border-radius:10px;background:#282247;color:#dfddff;border:1px solid #524a7c;font-size:1.02rem;box-shadow:0 3px #08041e}
+#filters [aria-pressed=true]{color:#081127;background:linear-gradient(#acfffc,#41e2ee);box-shadow:0 3px #077a96;border-color:#caffff}
+#count{font-size:1rem;color:var(--lav);margin-bottom:1.05rem}
+#empty{padding:3rem 0;text-align:center}
+#empty p{margin:0 0 1.4rem}
+.poster{display:grid;place-items:center;background:repeating-conic-gradient(from 12deg at 50% 57%,#fff1 0 8deg,transparent 8deg 17deg),linear-gradient(140deg,var(--a),var(--b));--a:#9046d7;--b:#31118d}
+.poster>span:first-child{font-size:clamp(1.6rem,3.8vw,3.65rem);transform:rotate(-7deg);text-shadow:0 3px #211133,0 5px #171026;letter-spacing:.02em;line-height:1.1;padding-bottom:.48em}
+[data-id=filth]{--a:#16e3e0;--b:#1763ca}
+[data-id=mugshot]{--a:#f88534;--b:#be2142}
+[data-id=film]{--a:#fa4767;--b:#47165e}
+[data-id=earth]{--a:#15a997;--b:#223267}
+[data-id=jarrah]{--a:#cd9a5b;--b:#7d3631}
+[data-id=slots]{--a:#e23b6f;--b:#6c1541}
+dialog{width:min(94%,570px);margin:auto;max-height:91vh;max-height:91dvh;padding:0;background:#1a1639;border:2px solid #7061ab;border-radius:23px;color:white;overflow:auto;box-shadow:0 20px 85px #01000bad;overscroll-behavior:contain}
+dialog::backdrop{background:#05021bd9;backdrop-filter:blur(5px)}
+body:has(dialog[open]){overflow:hidden}
+#closeGame{position:absolute;right:12px;top:12px;z-index:3;border-radius:50%;background:#100d2cf2;border:2px solid #ffffffab;width:45px;height:45px;display:grid;place-items:center}
+#inside .art{aspect-ratio:1.8;max-height:39dvh}
+#inside .portrait{aspect-ratio:1.36}
+#inside .portrait img{object-fit:contain}
+#inside .portrait:after{content:"";position:absolute;inset:-12%;background:var(--back) center/cover;filter:blur(18px);opacity:.52;z-index:-1}
+.details{padding:1.35rem 1.5rem 1.8rem}
+.meta{color:var(--aqua);font-size:1rem}
+#gameName{font-size:clamp(2rem,5vw,2.85rem);margin:.4rem 0 .85rem}
+.details p{color:#eeeaff;font-size:1.06rem}
+.actions{gap:.8rem;flex-wrap:wrap;margin-top:1.3rem}
+.actions a{font-size:1.1rem;padding:.73rem 1rem}
+footer{background:#090720;border-top:2px solid #302953;margin-top:3.6rem;padding:2rem 0 3.25rem;color:var(--lav)}
+.footLead{gap:1rem;flex-wrap:wrap}
+.footLead strong{font-size:1.55rem;color:white}
+.footLinks{flex-wrap:wrap;gap:.32rem 1.5rem;margin-top:.8rem}
+footer a,summary{font-weight:700;font-size:.94rem;padding:9px 0;color:#e2e0ff}
+footer summary{color:var(--aqua);margin:.6rem 0 0;width:fit-content}
+@media(hover:hover){
+ nav a:not([aria-current]):hover:before{background:#302858}
+ .btn:hover,.promo a:hover .btn{filter:brightness(1.1);transform:translateY(-2px)}
+ .tile:hover,.shelves a:hover{transform:translateY(-4px);border-color:var(--aqua)}
+ .bar a:hover,.help:hover,footer a:hover{color:var(--gold)}
+ #filters button:not([aria-pressed=true]):hover{border-color:var(--aqua)}
+}
+.btn:active,.tile:active{transform:translateY(3px)}
+@media(max-width:1020px){
+ .head{height:74px}.brand img{width:70px;height:70px}
+ .greeting h1{font-size:clamp(3.4rem,7.4vw,5rem)}
+ .greeting .btn{font-size:1.15rem}.greeting p{max-width:20rem}
+ .heroInner{grid-template-columns:39fr 61fr}
+ .grid{gap:1.1rem .9rem}.grid:not(.live){grid-template-columns:repeat(3,minmax(0,1fr))}
+ .live .tileName{font-size:1.23rem;padding:.7rem .6rem .8rem}.live .tile:after{display:none}
+ .bandCopy{width:50%}.band:after{background:linear-gradient(98deg,transparent 0%,#380e31 38%,transparent 73%)}
+ .pin:before{height:15px;width:15px}
+}
+@media(max-width:780px){
+ .wrap{width:93%}.head{gap:6px}.help span{display:none}.help{justify-content:center;width:38px}
+ nav a{font-size:1.06rem;padding:0 .7rem;height:43px}nav a svg{display:none}
+ .heroInner{grid-template-columns:1fr;gap:0;padding:1.1rem 0 1.35rem}
+ .greeting{display:grid;grid-template-columns:1fr auto;align-items:center;gap:.8rem 1rem;padding:.2rem .25rem 1.25rem}
+ .greeting .kicker{display:none}.greeting h1{margin:0;font-size:clamp(2.35rem,7.45vw,3.6rem);transform:rotate(-2deg);white-space:nowrap}.greeting em{display:inline;font-size:1em}
+ .greeting p{grid-column:1/-1;grid-row:2;max-width:none;font-size:1rem;line-height:1.32}
+ .greeting .btn{margin:0;font-size:1.05rem;padding:.69rem .9rem;min-height:44px}
+ .pin span{display:none}.grid,.grid:not(.live),.shelves{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem .78rem}
+ .live .tileName,.tileName{font-size:1.28rem;padding:.65rem .7rem .8rem}
+ .bandCopy p{font-size:1rem}.bar{margin:1.7rem 0 1.05rem}
+ .bandCopy{width:53%}.band .btn{padding:.75rem .93rem;font-size:1.08rem}
+ .bandPic{object-position:52% center}.shelves span{font-size:1.6rem}
+ .browseHead{gap:1.15rem}.search{width:min(100%,20rem)}
+}
+@media(max-width:575px){
+ .head{height:64px}.brand img{width:53px;height:53px}.head{width:97%;gap:.25rem}
+ .help{width:31px}.help svg{width:20px;height:20px}
+ nav{flex:auto;justify-content:space-evenly;gap:.04rem}nav a{padding:0 clamp(.3rem,1.35vw,.55rem);font-size:clamp(.92rem,3.85vw,1.1rem);letter-spacing:0;min-height:44px}
+ nav a:before{inset:3px 0 4px}
+ .greeting{gap:.85rem .25rem;grid-template-columns:1fr;justify-items:center;text-align:center;padding:0 0 1.1rem}
+ .greeting h1{font-size:clamp(2.8rem,12vw,4rem);margin:.2rem auto 0}
+ .greeting p{max-width:26rem;margin:0 auto;padding:0 .5rem}
+ .greeting .btn{font-size:1.13rem;justify-self:center;position:absolute;top:calc(100% + (93vw - 12px) * .66667 - 20px);z-index:5;padding:.65rem 1.22rem}
+ .atlas{margin-bottom:22px;border-radius:16px}.heroInner{padding-bottom:1.55rem}
+ .pin{width:44px;height:44px}.pin:before{height:12px;width:12px;border:2px solid white;box-shadow:0 0 0 2px #985318,0 0 12px 5px #ffb900}
+ .pin:after{width:22px;height:22px}.bar a{font-size:1.03rem}.bar h2{font-size:1.86rem}
+ .bar{margin:1.35rem 0 .92rem}
+ .tile,.shelves a{border-radius:12px}
+ .art{aspect-ratio:1.27}
+ .live .tileName,.tileName{font-size:clamp(1.12rem,4.65vw,1.28rem);padding:.61rem .5rem .68rem}
+ .tag{font-size:.82rem;left:.34rem;bottom:.36rem;padding:.28rem .35rem}
+ .band{display:flex;flex-direction:column;background:linear-gradient(#371147,#4b1035);border-radius:16px}
+ .band .bandPic{position:static;width:100%;aspect-ratio:2.1;height:auto}
+ .bandCopy{padding:0 1rem 1.75rem;width:100%;margin-top:-2.5rem;text-align:center;display:flex;align-items:center;flex-direction:column}
+ .bandCopy img{margin:0 auto .65rem;width:min(66vw,265px)}
+ .band:after{background:linear-gradient(0deg,#400e32 0%,#400e32 42%,transparent 71%)}
+ .band .btn{margin-top:1rem}.promo,.collections{margin-top:1.85rem}
+ #browse{padding-top:1.35rem}.search{width:100%}#filters{gap:.55rem .4rem;margin-top:1rem}#filters button{font-size:.96rem;padding:0 .68rem;min-height:44px}
+ .shelves a{aspect-ratio:1.4}.shelves span{font-size:1.4rem}.footLinks{gap:.15rem 1rem}
+ footer{margin-top:2.4rem}.details{padding:1rem 1rem 1.5rem}.actions a{width:100%}
+}
+@media(max-width:380px){.brand img{width:42px;height:42px}nav a{font-size:.85rem;padding:0 .28rem}.help{width:27px}.grid,.shelves{gap:.92rem .55rem}.greeting p{font-size:1rem;padding:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.pin:after{display:none}}
+@media(max-width:420px){.pin[href$="#b18"],.pin[href$="#Suburb"]{display:none}.pin[href$="#cea6451f5f"]{left:88%!important}}
+@media(max-width:345px){.greeting h1{font-size:2.44rem}.head nav a{font-size:.8rem}.head{width:98%}}
+@media(max-height:460px) and (orientation:landscape){header{position:static}.heroInner{padding-top:1.2rem}}
+.art.withLogo:before{content:"";position:absolute;inset:0;background:linear-gradient(45deg,#11132f88,#20143650)}
+.art.withLogo img.zeroWord{position:absolute;inset:3% 8% 15%;width:84%;height:82%;object-fit:contain;filter:drop-shadow(0 3px 6px #000)}
+.art.withLogo .tag{z-index:1}
+.featuredArt{background:#140e2d}
+.featuredArt img{object-fit:contain}
+.featuredArt:before{content:"";position:absolute;inset:-16px;filter:blur(12px);background:var(--back) center/cover;opacity:.64;z-index:-1}
+@media(max-width:575px){
+ .live .art{aspect-ratio:1.46}
+ .live .featuredArt img,.grid .featuredArt img{object-position:center 11%}
+ .live .art img:not(.zeroWord){max-height:87%}
+ .live .art img.zeroWord{height:70%}
+ .live .art{background-color:#20193d}
+}
+
+/* Let the studio mark anchor the menu even on narrow phones. */
+.brand {position:relative;isolation:isolate;display:grid;place-items:center}
+.brand:before {content:"";position:absolute;inset:3%;background:radial-gradient(ellipse,#8932e588 10%,#3239c655 46%,transparent 71%);z-index:-1}
+.brand img {mask-image:radial-gradient(ellipse 52% 52% at center,#000 75%,transparent 99%);mix-blend-mode:screen;width:100%;height:auto}
+@media(min-width:781px){
+ .head{height:99px}
+ .brand{width:clamp(119px,11.8vw,148px);transform:translateY(10px)}
+ .heroInner{padding-top:clamp(2.4rem,3.2vw,3rem)}
+ #browse{padding-top:3.3rem}
+ html{scroll-padding-top:132px}
+}
+@media(min-width:576px) and (max-width:780px){
+ .head{height:86px}
+ .brand{width:106px;transform:translateY(6px)}
+ .heroInner{padding-top:1.55rem}
+}
+@media(max-width:575px){
+ header{top:-94px;background:linear-gradient(96deg,#0c0922,#19103b 50%,#0c0922)}
+ .head{height:149px;display:grid;grid-template-columns:1fr 114px 1fr;grid-template-rows:94px 55px;gap:0;width:100%}
+ .brand{width:114px;grid-area:1/2;align-self:center;justify-self:center}
+ .brand:before{inset:2% -48%;background:radial-gradient(ellipse,#a946ea66,#6529b244 40%,transparent 72%)}
+ .head .help{grid-area:1/3;justify-self:end;margin:0 12px 0 0;width:44px;height:44px}
+ .help svg{width:25px;height:25px}
+ .head nav{grid-area:2/1/3/4;justify-content:space-evenly;width:100%;background:#0f0b2a}
+ .head nav a{font-size:clamp(.92rem,4.3vw,1.18rem);padding:0 clamp(.36rem,2vw,.74rem);letter-spacing:.01em}
+ html{scroll-padding-top:64px}
+}
+@media(max-width:780px) and (max-height:460px) and (orientation:landscape){
+ header{position:static}.head{height:72px;display:flex}.head nav{width:auto}.brand{width:80px}.head .help{margin:0 4px;width:32px}
+}
+.brand{grid-template-columns:minmax(0,1fr)}.brand img{min-width:0}
 </style>
+<!--
+Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+—————————————————————————————-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+—————————————————————————————-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting — in part or in whole — any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+-->
 </head>
-<body><main>
-<header>Western Australia</header>
-<h1>Banx <span>Games</span></h1>
-<p>Visit our studio site for games, updates and player support.</p>
-<a class="visit" href="https://sites.google.com/view/banx-games/home">Visit Banx Games →</a>
-<section><h2>Ducking Hell</h2>
-<p>Two boxers. One duck. Three feathers. Meet Bill and his rivals in this Lame Gamez arcade game for Android.</p>
-<nav aria-label="Ducking Hell">
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="game" viewBox="0 0 24 24"><path d="M8 5h8c3 0 4 3 5 7s2 9-2 8c-2 0-3-4-5-4h-4c-2 0-3 4-5 4-4 1-3-4-2-8s2-7 5-7Z"/><path d="M6 11h5m-2.5-2.5v5m7-3h.01m2 2h.01"/></symbol>
+<symbol id="loop" viewBox="0 0 24 24"><path d="M12 12C7 4 2 6 2 12s5 8 10 0 10-6 10 0-5 8-10 0Z"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M5 4Q5 1 8 3L21 11Q23 12 21 13L8 21Q5 23 5 20Z"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17M15 5v17"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4.6 2.5q-1.6.8-1.6 2.5m0 3h.01"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 0 3 8 9 1-7 6 2 9-7-5-8 5 3-9-7-6 9-1z"/></symbol>
+</defs></svg>
+<a class="skip" href="#main">Skip to games</a>
+<header><div class="wrap head">
+<a class="brand" href="#home" aria-label="Banx Games home"><img src="media/brand.webp" alt="Banx Games" width="148" height="148"></a>
+<nav aria-label="Main menu">
+<a href="#home" data-tab="home">Home</a>
+<a href="#games" data-tab="games"><svg><use href="#game"/></svg>All games</a>
+<a href="#lame-gamez" data-tab="lame-gamez">Lame Gamez</a>
+<a href="https://banx-infinity.kindsorrel.chatgpt.site/" class="infn" target="_blank" rel="noopener"><svg><use href="#loop"/></svg>Infinity</a>
+</nav>
+<a href="https://sites.google.com/view/banx-games/support" class="help" aria-label="Player support" target="_blank" rel="noopener"><svg><use href="#help"/></svg><span>Support</span></a>
+</div></header>
+<main id="main" tabindex="-1">
+<div id="home">
+<section class="hero">
+<div class="wrap heroInner">
+<div class="greeting">
+<div class="kicker"><span></span>Interactive world map</div>
+<h1>Banx <em>Infinity</em></h1>
+<p>Tap a light and dive into one of 49 game worlds. Try the pirate ship, then look inside the dragon’s eye.</p>
+<a class="btn gold" href="https://banx-infinity.kindsorrel.chatgpt.site/" target="_blank" rel="noopener"><svg><use href="#map"/></svg>Explore Infinity</a>
+</div>
+<div class="atlas">
+<a href="https://banx-infinity.kindsorrel.chatgpt.site/" target="_blank" rel="noopener" class="picture" aria-label="Explore the full Banx Infinity picture">
+<img src="media/infinity.webp" alt="The Banx Games islands, from a pirate ship and dragons to a neon city and the Redclay race track" width="1536" height="1024" fetchpriority="high"></a>
+<a class="pin" href="https://banx-infinity.kindsorrel.chatgpt.site/#f27c4a4870" style="left:13.23%;top:61.56%;--delay:-0.38s" target="_blank" rel="noopener" aria-label="Explore Sea Dogs in Banx Infinity"><span>Sea Dogs</span></a>
+<a class="pin" href="https://banx-infinity.kindsorrel.chatgpt.site/#a29" style="left:81.87%;top:83.13%;--delay:-0.76s" target="_blank" rel="noopener" aria-label="Explore WRECKTANE in Banx Infinity"><span>WRECKTANE</span></a>
+<a class="pin" href="https://banx-infinity.kindsorrel.chatgpt.site/#City" style="left:69.27%;top:20.31%;--delay:-1.14s" target="_blank" rel="noopener" aria-label="Explore Crown Corner in Banx Infinity"><span>Crown Corner</span></a>
+<a class="pin" href="https://banx-infinity.kindsorrel.chatgpt.site/#b18" style="left:73.44%;top:38.44%;--delay:-1.52s" target="_blank" rel="noopener" aria-label="Explore Wardlight Hospital in Banx Infinity"><span>Wardlight Hospital</span></a>
+<a class="pin" href="https://banx-infinity.kindsorrel.chatgpt.site/#Sports" style="left:50.62%;top:17.19%;--delay:-1.90s" target="_blank" rel="noopener" aria-label="Explore Sports in Banx Infinity"><span>Sports</span></a>
+<a class="pin" href="https://banx-infinity.kindsorrel.chatgpt.site/#f290b69fea" style="left:16.35%;top:25.31%;--delay:-2.28s" target="_blank" rel="noopener" aria-label="Explore Keep &amp; Claw in Banx Infinity"><span>Keep &amp; Claw</span></a>
+<a class="pin" href="https://banx-infinity.kindsorrel.chatgpt.site/#Suburb" style="left:69.17%;top:66.41%;--delay:-2.66s" target="_blank" rel="noopener" aria-label="Explore Lame Gamez in Banx Infinity"><span>Lame Gamez</span></a>
+<a class="pin" href="https://banx-infinity.kindsorrel.chatgpt.site/#cea6451f5f" style="left:89.48%;top:61.72%;--delay:-3.04s" target="_blank" rel="noopener" aria-label="Explore Ducking Hell in Banx Infinity"><span>Ducking Hell</span></a>
+</div>
+</div>
+</section>
+<section class="wrap playShelf">
+<div class="bar"><h2><svg><use href="#play"/></svg>Play now</h2><a href="#games">All games <span id="total"></span></a></div>
+<div class="grid live" id="live"><a class="tile" href="https://play.google.com/store/apps/details?id=com.banxgames.duckinghell"><span class="tileName">Ducking Hell</span></a><a class="tile" href="https://play.google.com/store/apps/details?id=com.banxgames.wrecktane"><span class="tileName">WRECKTANE</span></a><a class="tile" href="https://play.google.com/store/apps/details?id=com.banxgames.wardlight"><span class="tileName">Wardlight Hospital</span></a><a class="tile" href="https://banx985-gif.github.io/scrapcore-zero/"><span class="tileName">SCRAPCORE: ZERO</span></a></div>
+</section>
+<section class="wrap promo">
+<a href="#lame-gamez" class="band">
+<img class="bandPic" src="media/ring.webp" loading="lazy" alt="Bill ducks between two flying boxing gloves">
+<div class="bandCopy"><h2><img alt="Lame Gamez" src="media/stamp.webp"></h2>
+<p>Two boxers. One duck. An exceptionally bad place to stand.</p>
+<span class="btn gold">Browse Lame Gamez</span></div>
+</a></section>
+<section class="wrap collections"><div class="bar"><h2><svg><use href="#game"/></svg>Pick a collection</h2></div>
+<div class="shelves">
+<a href="#games/works"><img alt="" loading="lazy" src="media/resort.webp"><span>Works</span></a>
+<a href="#games/street"><img alt="" loading="lazy" src="media/city.webp"><span>Street</span></a>
+<a href="#games/sports"><img alt="" loading="lazy" src="media/flag.webp"><span>Sports</span></a>
+<a href="#games/adventure"><img alt="" loading="lazy" src="media/sea.webp"><span>Adventure</span></a>
+</div></section>
+</div>
+<section id="browse" class="wrap" hidden>
+<div id="lameBanner" class="band" hidden>
+<img class="bandPic" src="media/crew.webp" alt="The Waiting for a Mate crew and their wayward trolleys outside the shops" loading="lazy">
+<div class="bandCopy"><h1><img alt="Lame Gamez" src="media/stamp.webp"></h1>
+<p>The duck’s in the ring. Gaz has two straps. Someone’s lost control of a shopping trolley.</p>
+<a class="btn gold" href="https://banx-infinity.kindsorrel.chatgpt.site/#Suburb" rel="noopener" target="_blank"><svg><use href="#loop"/></svg>Explore the suburb</a></div>
+</div>
+<div class="browseHead">
+<h1 id="sectionTitle">All games</h1>
+<label class="search"><svg><use href="#search"/></svg><input type="search" id="q" placeholder="Find a game" aria-label="Search games" autocomplete="off"></label>
+</div>
+<div id="filters" role="group" aria-label="Filter games"></div>
+<div id="count" role="status" aria-live="polite"></div>
+<div id="list" class="grid"></div>
+<div id="empty" hidden><p>No games match that search.</p><button id="reset" class="btn gold">Clear filters</button></div>
+</section>
+<noscript><div class="wrap"><p>Open the collection on the <a href="https://sites.google.com/view/banx-games/games">Banx Games website</a>, visit <a href="https://play.google.com/store/apps/dev?id=8842763382083083476">Google Play</a> or <a href="https://banx985-gif.github.io/scrapcore-zero/">play SCRAPCORE: ZERO</a>.</p></div></noscript>
+</main>
+<footer><div class="wrap">
+<div class="footLead"><strong>Banx Games</strong><span>Western Australia</span></div>
+<div class="footLinks"><a href="#home">Studio home</a>
+<a href="#games">All games</a>
+<a href="#games/works">Works collection</a>
+<a href="https://sites.google.com/view/banx-games/app-tools">App tools</a>
+<a href="https://sites.google.com/view/banx-games/support">Support</a>
+<a href="https://play.google.com/store/apps/dev?id=8842763382083083476">Google Play</a>
+<a href="https://www.instagram.com/banx_games/">Instagram</a>
+<a href="https://www.facebook.com/1500926713092824">Facebook</a>
+<a href="https://www.tiktok.com/@banx.games">TikTok</a>
+<a href="https://www.youtube.com/@banxgamesinc">YouTube</a>
+<a href="mailto:banxgamesinc@gmail.com">Email us</a>
+</div>
+<details><summary>Ducking Hell support &amp; privacy</summary><div class="footLinks">
 <a href="https://sites.google.com/view/banx-games/ducking-hell">About the game</a>
 <a href="https://sites.google.com/view/banx-games/ducking-hell/ducking-hell-support">Support</a>
 <a href="https://sites.google.com/view/banx-games/ducking-hell/ducking-hell-privacy">Privacy</a>
 <a href="https://sites.google.com/view/banx-games/ducking-hell/ducking-hell-terms">Terms</a>
-<a href="https://sites.google.com/view/banx-games/ducking-hell/ducking-hell-delete-data">Data deletion</a>
-</nav></section>
-<footer>Contact <a href="mailto:banxgamesinc@gmail.com">banxgamesinc@gmail.com</a></footer>
-</main></body>
-</html>
+<a href="https://sites.google.com/view/banx-games/ducking-hell/ducking-hell-delete-data">Delete data</a>
+</div></details>
+</div></footer>
+<dialog id="detail" aria-labelledby="gameName"><button id="closeGame" aria-label="Close game details" autofocus><svg><use href="#close"/></svg></button><div id="inside"></div></dialog>
+<script>const games=[{"id":"duck","genre":"Lame Gamez","name":"Ducking Hell","world":"Ducking Hell","scene":"cea6451f5f","site":"ducking-hell","summary":"Two heavyweights. Three feathers. Duck at the last second and let the boxers belt each other. Blow ’em a kiss if you’ve got time.","poster":"","play":"https://play.google.com/store/apps/details?id=com.banxgames.duckinghell","status":"Google Play","alias":"","ratio":1.777,"focus":50},{"id":"wreck","genre":"Action","name":"WRECKTANE","world":"WRECKTANE","scene":"a29","site":"wrecktane-racing","summary":"Pick an armoured ride and barrel through Redclay. Cut across the dirt, fire a rocket and hope the wheels stay on.","poster":"","play":"https://play.google.com/store/apps/details?id=com.banxgames.wrecktane","status":"Google Play","alias":"","ratio":2.048,"focus":50},{"id":"ward","genre":"Puzzles","name":"Wardlight Hospital","world":"Wardlight Hospital","scene":"b18","site":"wardlight-hospital","summary":"A patient has a possum in his pocket. Help Bea piece together the clues, treat the locals and bring her hospital back to life.","poster":"","play":"https://play.google.com/store/apps/details?id=com.banxgames.wardlight","status":"Google Play","alias":"","ratio":2.048,"focus":39},{"id":"zero","genre":"Action","name":"SCRAPCORE: ZERO","world":"SCRAPCORE Zero","scene":"e23","site":"scrapcore-zero","summary":"Blow a weapon off an enemy machine and bolt it straight onto yours. See how much of your original rig survives the fight.","poster":"","play":"https://banx985-gif.github.io/scrapcore-zero/","status":"Free in browser","alias":"","ratio":1.777,"focus":50},{"id":"mate","genre":"Lame Gamez","name":"Waiting for a Mate","world":"Waiting for a Mate","scene":"cc1ddeb4cd","site":"","summary":"Slide the back of your car into a loose trolley. Dodge the bins and have a good excuse ready when Sarge rolls up.","poster":"","play":"","status":"In development","alias":"Waiting for a Mate","ratio":1.777,"focus":50},{"id":"wheel","genre":"Lame Gamez","name":"That One Wheel","world":"That One Wheel","scene":"c9c22ab93e","site":"","summary":"You’re the dodgy wheel on a shopping trolley. Veer towards the snacks and straighten up the second Sal looks down.","poster":"","play":"","status":"In development","alias":"","ratio":0.461,"focus":50},{"id":"mutt","genre":"Lame Gamez","name":"Mutt vs Gate","world":"Mutt vs Gate","scene":"ca8ff971e3","site":"","summary":"Tucker found the perfect stick. It’s twice as wide as the gate. Twist it through without knocking off the leaves.","poster":"","play":"","status":"In development","alias":"","ratio":0.5,"focus":45},{"id":"gaz","genre":"Lame Gamez","name":"Two Straps, Gaz","world":"Two Straps Gaz","scene":"c10208bca9","site":"","summary":"Gaz reckons two straps will hold the whole ute load. Pick your angles and let the first speed bump settle the argument.","poster":"","play":"","status":"In development","alias":"","ratio":0.5,"focus":48},{"id":"buttons","genre":"Lame Gamez","name":"Both Bad Buttons","world":"Both Bad Buttons","scene":"ca79fc0e15","site":"","summary":"Two buttons, two gauges and a washing machine with a grudge. Can you get two matching pairs of socks out of this?","poster":"","play":"","status":"In development","alias":"","ratio":0.5,"focus":42},{"id":"boss","genre":"Lame Gamez","name":"Safe Place, Boss","world":"Safe Place Boss","scene":"cc45f45607","site":"","summary":"Hide the parcel somewhere safe. Get the proof photo. Now explain what that tiny fisherman is doing with a fridge.","poster":"","play":"","status":"In development","alias":"","ratio":0.5,"focus":62},{"id":"mugshot","genre":"Lame Gamez","name":"Mugshot Mayhem","world":"","scene":"","site":"","summary":"Two hats go flying and the suspects swap disguises. Spot the one detail that still matches the wanted poster.","poster":"WANTED","play":"","status":"Concept","alias":""},{"id":"filth","genre":"Lame Gamez","name":"What the Filth?!","world":"","scene":"","site":"","summary":"The gates open. A muddy crowd makes a break for the pool. Blast them clean before the water turns brown.","poster":"SPLASH!","play":"","status":"Concept","alias":""},{"id":"storm","genre":"Action","name":"STORMJINX","world":"Wizard Hero","scene":"Wizard","site":"","summary":"Throw a spell, find the hidden path and come back with magic strong enough to clear the next one.","poster":"","play":"","status":"In development","alias":"Wizard Hero Storm Jinx","ratio":1.5,"focus":50},{"id":"loot","genre":"Action","name":"Loot Goblin","world":"Loot Goblin","scene":"b15","site":"","summary":"Stuff Grub’s bag with treasure and find the way out. There’s always room for one more jewel. Probably.","poster":"","play":"","status":"In development","alias":"","ratio":1,"focus":34},{"id":"sea","genre":"Adventure","name":"Sea Dogs: Rogue Waves","world":"Sea Dogs","scene":"f27c4a4870","site":"sea-dogs-rogue-waves","summary":"Turn broadside, line up the cannons and fire. Every voyage brings another fight on the way to a sea monster.","poster":"","play":"","status":"In development","alias":"","ratio":1.777,"focus":50},{"id":"keep","genre":"Strategy","name":"Keep & Claw","world":"Keep & Claw","scene":"f290b69fea","site":"keep-and-claw","summary":"Set your towers along the path, send your hero into the fight and hold the gate against the next wave.","poster":"","play":"","status":"In development","alias":"Tower Defence","ratio":2.049,"focus":50},{"id":"cricket","genre":"Sports","name":"Cricket Legends","world":"Cricket Legends","scene":"s4c444935c","site":"cricket-legends","summary":"Read the bowler, time your shot and chase a century. Take the ball yourself when the innings turns.","poster":"","play":"","status":"In development","alias":"Cricket Arcade RPG","ratio":1.777,"focus":50},{"id":"dev","genre":"Works","name":"DevWorks","world":"DevWorks","scene":"s7204ac5db","site":"devworks","summary":"Hire your first crew and ship a game. Spend the profits on the next big idea or work out how to survive a flop.","poster":"","play":"","status":"In development","alias":"","ratio":1,"focus":50},{"id":"city","genre":"Street","name":"ALL CITY","world":"ALL CITY","scene":"c9","site":"","summary":"Find a wall, choose your colours and leave a piece of yourself on the streets around Crown Corner.","poster":"","play":"","status":"In development","alias":"","ratio":0.563,"focus":50},{"id":"claw","genre":"Adventure","name":"Keep & Claw: The Shattered Crown","world":"","scene":"","site":"","summary":"Join Aldric in Greenfield, rescue a wolf and help rebuild the settlements beyond the keep.","poster":"","play":"","status":"In development","alias":"Keep and Claw 3D","ratio":1.777,"focus":50},{"id":"wild","genre":"Adventure","name":"Wildbound","world":"Chimera Bond","scene":"Chimera","site":"wildbound","summary":"Raise a tiny blob into a pet with traits from three different animals. Train together and take it out into the wild.","poster":"","play":"","status":"In development","alias":"Chimera Bond","ratio":1.5,"focus":50},{"id":"cops","genre":"Strategy","name":"Cops vs Crims","world":"Cops vs Crims","scene":"a6","site":"","summary":"Set a trap as Penny or stage a getaway as Suki. Switch sides to see the same streets through your rival’s eyes.","poster":"","play":"","status":"In development","alias":"Cops v Crims","ratio":0.563,"focus":45},{"id":"race","genre":"Works","name":"RaceWorks","world":"RaceWorks","scene":"sc5cbb07b6","site":"raceworks","summary":"Build the car, hire the crew and make the pit call. One extra lap could win it or cost you the race.","poster":"","play":"","status":"In development","alias":"","ratio":2,"focus":50},{"id":"bot","genre":"Works","name":"BotWorks","world":"Robot Workshop","scene":"s13356b92f","site":"botworks","summary":"Build a robot from spare parts. Put your design to the test against the next team on the robotics circuit.","poster":"","play":"","status":"In development","alias":"Robot Workshop","ratio":1,"focus":50},{"id":"resort","genre":"Works","name":"ResortWorks","world":"ResortWorks","scene":"s67d8d6a77","site":"resortworks","summary":"Start with a roadside motel. Fill the rooms and turn that first little swimming pool into a holiday destination.","poster":"","play":"","status":"In development","alias":"","ratio":2.049,"focus":50},{"id":"goal","genre":"Works","name":"GoalWorks","world":"GoalWorks","scene":"s8860b6f58","site":"goalworks","summary":"Scout a striker, pick your starting eleven and take a small football club up through the divisions.","poster":"","play":"","status":"In development","alias":"","ratio":1,"focus":50},{"id":"care","genre":"Works","name":"CareWorks","world":"CareWorks","scene":"s292abd6e9","site":"careworks","summary":"Get to know the residents, plan their days and make an aged-care home feel like a community.","poster":"","play":"","status":"In development","alias":"","ratio":2,"focus":50},{"id":"footy","genre":"Works","name":"FootyWorks","world":"FootyWorks","scene":"s997d027a5","site":"","summary":"Draft the next Aussie rules star, build a club around them and manage the run to the finals.","poster":"","play":"","status":"In development","alias":"AFL Footy Works","ratio":2,"focus":50},{"id":"film","genre":"Works","name":"MovieWorks","world":"","scene":"","site":"","summary":"Pick a cast, get the film in the can and find out what the opening weekend crowd thinks.","poster":"TAKE ONE","play":"","status":"Concept","alias":""},{"id":"rings","genre":"Works","name":"Ringchasers","world":"","scene":"","site":"","summary":"Build an American football club over multiple seasons and chase the championship ring with a squad you put together.","poster":"","play":"","status":"Concept","alias":"","ratio":1.777,"focus":50},{"id":"flag","genre":"Sports","name":"Flagchasers","world":"Flagchasers","scene":"s815f48817","site":"","summary":"Take a flying mark, line up the kick and bring home the flag in a quick game of Aussie rules.","poster":"","play":"","status":"In development","alias":"AFL","ratio":1.777,"focus":50},{"id":"xi","genre":"Sports","name":"Homegrown XI","world":"Homegrown XI","scene":"s07bfb4ef4","site":"","summary":"Play a one-two, slip your marker and find a way past the keeper as you build a football career.","poster":"","play":"","status":"In development","alias":"Soccer football","ratio":1.777,"focus":50},{"id":"tennis","genre":"Sports","name":"Tennis Arcade RPG","world":"Tennis","scene":"s7e8fac76d","site":"","summary":"Pull your opponent wide with a serve and catch them with a drop shot. Work your way up the circuit.","poster":"","play":"","status":"In development","alias":"","ratio":2.162,"focus":50},{"id":"rugby","genre":"Sports","name":"Rugby Legends: Two Codes","world":"Rugby Legends","scene":"s26e261dd2","site":"","summary":"Break a tackle and race for the line. Switch between league and union to take on both codes.","poster":"","play":"","status":"In development","alias":"","ratio":1.777,"focus":50},{"id":"grid","genre":"Sports","name":"Gridiron Legends","world":"Gridiron Legends","scene":"se72276ec2","site":"","summary":"Throw the pass into the end zone. Then switch to defence and see if you can stop that same play.","poster":"","play":"","status":"In development","alias":"American football","ratio":1.777,"focus":50},{"id":"kerb","genre":"Street","name":"KERB RIOT","world":"KERB RIOT","scene":"c8","site":"","summary":"Ride the bowl on a skateboard or a BMX. String tricks together and stick the landing.","poster":"","play":"","status":"In development","alias":"","ratio":0.563,"focus":42},{"id":"crown","genre":"Street","name":"CROWNSHIFT","world":"CROWNSHIFT","scene":"a24","site":"","summary":"Take the superhero route above Violet City, from the rooftops to the streets below.","poster":"","play":"","status":"In development","alias":"","ratio":0.563,"focus":32},{"id":"concrete","genre":"Street","name":"Concrete FC","world":"Concrete FC","scene":"s4b4f72e7a","site":"","summary":"Pick a side for a game of street football. Work the tight angles between the painted walls and the goal.","poster":"","play":"","status":"In development","alias":"street soccer","ratio":1.5,"focus":50},{"id":"roof","genre":"Street","name":"ROOFTIDE","world":"ROOFTIDE","scene":"b31","site":"","summary":"Find a parkour line over the rooftops and take the action down to the waterfront.","poster":"","play":"","status":"In development","alias":"","ratio":0.563,"focus":42},{"id":"eshay","genre":"Street","name":"ESHAY: Suburban Menace","world":"","scene":"","site":"","summary":"Three mates, a stolen pair of sneakers and one gold tooth. A neighbourhood grudge gets wildly out of hand.","poster":"","play":"","status":"Concept","alias":"","ratio":0.914,"focus":34},{"id":"dusk","genre":"Action","name":"Duskport Run","world":"Duskport Run","scene":"d28","site":"","summary":"Track down the city’s secret races and learn which shortcuts are worth the risk.","poster":"","play":"","status":"In development","alias":"","ratio":1.777,"focus":50},{"id":"grave","genre":"Action","name":"Gravewired","world":"Gravewired","scene":"d13","site":"gravewired","summary":"Fight through neon streets packed with zombies. Pick your hero and try to make it to the next district.","poster":"","play":"","status":"In development","alias":"","ratio":1.777,"focus":50},{"id":"jack","genre":"Action","name":"SCRAPCORE: Wreckjack","world":"SCRAPCORE Wreckjack","scene":"Mech","site":"","summary":"Strip parts from defeated machines and build a rig big enough to bring down the Wardens.","poster":"","play":"","status":"In development","alias":"","ratio":1.5,"focus":50},{"id":"break","genre":"Action","name":"SCRAPCORE: Breaklands","world":"","scene":"","site":"","summary":"Tow wrecks home through hostile districts. The better the salvage, the more you stand to lose on the road back.","poster":"","play":"","status":"In development","alias":"","ratio":1.5,"focus":50},{"id":"monkey","genre":"Action","name":"Monkey Chase VR","world":"","scene":"","site":"","summary":"Push off with your hands, swing across the islands and try out the gadgets in a virtual reality playground.","poster":"","play":"","status":"In development","alias":"","ratio":1.667,"focus":50},{"id":"heart","genre":"Puzzles","name":"Merge & Mingle: Heartline","world":"Heartline","scene":"a15","site":"heartline","summary":"Merge your way through dates, new friendships and the awkward choices in between.","poster":"","play":"","status":"In development","alias":"","ratio":0.563,"focus":45},{"id":"opal","genre":"Puzzles","name":"Opal Rush","world":"Opal Rush","scene":"a31","site":"opal-rush","summary":"Match gems to dig deeper, cut a prize opal and give a little Australian mining town a second chance.","poster":"","play":"","status":"In development","alias":"","ratio":0.563,"focus":32},{"id":"dragons","genre":"Puzzles","name":"Dragonhaven","world":"","scene":"","site":"dragonhaven","summary":"Merge supplies, hatch your first dragon and restore a sanctuary for the next clutch of eggs.","poster":"","play":"","status":"In development","alias":"","ratio":2.667,"focus":50},{"id":"isles","genre":"Adventure","name":"Dragonhaven: Lost Isles","world":"Dragonhaven","scene":"f31a49007d","site":"dragonhaven-lost-isles","summary":"Take to the sky on dragonback and bring a chain of forgotten islands back to life.","poster":"","play":"","status":"In development","alias":"","ratio":1.5,"focus":50},{"id":"caravan","genre":"Puzzles","name":"The Last Caravan","world":"","scene":"","site":"the-last-caravan","summary":"Turn roadside salvage into a warm meal or a repaired truck. Watch your convoy grow with every rescue.","poster":"","play":"","status":"In development","alias":"","ratio":0.563,"focus":58},{"id":"open","genre":"Puzzles","name":"Open Sea: The Missing Fleet","world":"","scene":"","site":"","summary":"Follow the first clue from Lantern Reach. Solve island puzzles to bring the missing ships home.","poster":"","play":"","status":"In development","alias":"","ratio":1.5,"focus":50},{"id":"chess","genre":"Strategy","name":"CheckSmack","world":"CheckSmack","scene":"f403d9e7d7","site":"","summary":"Learn a clever mate, then watch the pieces take it personally in a game of animated chess.","poster":"","play":"","status":"Concept","alias":"Crownclash Chess","ratio":1.777,"focus":50},{"id":"echo","genre":"Strategy","name":"Echo Duels","world":"Echo Duels","scene":"Echo","site":"","summary":"Play a card to summon a creature or spend it on a spell. You can’t do both with the same card.","poster":"","play":"","status":"Concept","alias":"","ratio":1.5,"focus":50},{"id":"shattered","genre":"Strategy","name":"Shattered Kingdoms","world":"Shattered Kingdoms","scene":"c48","site":"","summary":"Secure supply routes, protect your refuge and turn a struggling settlement into a stronghold.","poster":"","play":"","status":"In development","alias":"","ratio":1,"focus":50},{"id":"chaos","genre":"Strategy","name":"Chaos God","world":"Chaos God","scene":"fbed5fc019","site":"chaos-god","summary":"Cause a little trouble in Honeywood. The villagers will remember exactly who ruined the cake.","poster":"","play":"","status":"In development","alias":"","ratio":1.777,"focus":50},{"id":"oddity","genre":"Strategy","name":"The Oddity Shop","world":"","scene":"","site":"","summary":"Haggle over strange objects and weigh up whether a haunted bargain belongs on your shelves.","poster":"CURSED?","play":"","status":"Concept","alias":"Oddity Shop"},{"id":"pot","genre":"Strategy","name":"Pot Empire Tycoon","world":"Pot Empire Tycoon","scene":"a11","site":"pot-empire","summary":"Run a grow shop, manage the harvest and keep the deliveries moving in this tycoon game for adults.","poster":"","play":"","status":"In development","alias":"","ratio":0.563,"focus":35},{"id":"chain","genre":"Adventure","name":"Sea Dogs: The Long Chain","world":"","scene":"","site":"sea-dogs-the-long-chain","summary":"Sail from port to port chasing clues to a mysterious ship in a top-down naval adventure.","poster":"","play":"","status":"In development","alias":"","ratio":1.777,"focus":50},{"id":"unchained","genre":"Adventure","name":"Sea Dogs: Unchained","world":"","scene":"","site":"","summary":"Step ashore in pirate towns, pick up quests and plan each move in turn-based battles.","poster":"","play":"","status":"In development","alias":"","ratio":1.777,"focus":50},{"id":"salt","genre":"Adventure","name":"Sea Dogs: Salt & Iron","world":"","scene":"","site":"","summary":"Take the helm and fight your way across open waters in a pirate action RPG.","poster":"","play":"","status":"In development","alias":"","ratio":1.777,"focus":50},{"id":"myth","genre":"Adventure","name":"MYTHFALL","world":"MYTHFALL","scene":"f664adf0af","site":"","summary":"Follow the last passenger across the water to Lantern Inlet. Look for the Ivory Gate beyond the shore.","poster":"","play":"","status":"World preview","alias":"","ratio":1.777,"focus":50},{"id":"wobble","genre":"Family","name":"WobbleWorks","world":"WobbleWorks","scene":"d6","site":"wobbleworks","summary":"Build a ramp, send an invention down it and see which bit wobbles off first.","poster":"","play":"","status":"In development","alias":"","ratio":1.777,"focus":50},{"id":"paws","genre":"Family","name":"Paws & Play Town","world":"Paws & Play Town","scene":"g29","site":"paws-and-play-town","summary":"Look after animals in the pet hospital, then take them for a trip around town.","poster":"","play":"","status":"In development","alias":"","ratio":1,"focus":50},{"id":"little","genre":"Family","name":"Little Legends","world":"Little Legends","scene":"g19","site":"little-legends","summary":"Join Pip, Bunny and Rory on an island adventure. Start at the rescue station and see where the day takes you.","poster":"","play":"","status":"In development","alias":"","ratio":1.5,"focus":50},{"id":"rh1","genre":"Adventure","name":"Roamheart I: The Walking Mountain","world":"","scene":"","site":"","summary":"The hill beneath your village stands up and starts walking towards the sea. Decide what to take along for the ride.","poster":"","play":"","status":"Concept","alias":"","ratio":1.777,"focus":50},{"id":"rh2","genre":"Adventure","name":"Roamheart II: The Orchard Above the Sea","world":"","scene":"","site":"","summary":"Warm seawater floods the lift. A child steps out carrying a ticket to a street that sank centuries ago.","poster":"","play":"","status":"Concept","alias":"","ratio":1.777,"focus":50},{"id":"rh3","genre":"Adventure","name":"Roamheart III: The Last Migration","world":"","scene":"","site":"","summary":"Guide the first hatchling in a century towards the capital. A thousand more are following its tracks.","poster":"","play":"","status":"Concept","alias":"","ratio":1.777,"focus":50},{"id":"rh4","genre":"Adventure","name":"Roamheart IV: Mother of Chains","world":"","scene":"","site":"","summary":"You tore down her statue. Now step into her shoes and get twelve children out of a burning school.","poster":"","play":"","status":"Concept","alias":"","ratio":1.777,"focus":50},{"id":"rh5","genre":"Adventure","name":"Roamheart V: The Borrowed Choir","world":"","scene":"","site":"","summary":"Someone has ordered six mountains to march. You recognise the voice. It belongs to your mum, twenty years after her death.","poster":"","play":"","status":"Concept","alias":"","ratio":1.777,"focus":50},{"id":"rh6","genre":"Adventure","name":"Roamheart VI: The Answering Bell","world":"","scene":"","site":"","summary":"Kettlewick’s oldest passenger has carried the town for years. When she stops walking, it’s the town’s turn to carry her.","poster":"","play":"","status":"Concept","alias":"","ratio":1.777,"focus":50},{"id":"yards","genre":"Sports","name":"Hard Yards","world":"","scene":"","site":"","summary":"Start a rugby club in a paddock. Draw two defenders into the tackle and send a bandicoot down the wing.","poster":"","play":"","status":"Concept","alias":"","ratio":1.777,"focus":50},{"id":"jarrah","genre":"Adventure","name":"Jarrah Bend Riding Club","world":"","scene":"","site":"","summary":"Saddle up in Western Australia’s Great Southern. Teach your horse to trust you on a creek crossing, then lead another rider through.","poster":"TRAIL RIDE","play":"","status":"Concept","alias":""},{"id":"earth","genre":"Action","name":"Earth: The Last Directive","world":"","scene":"","site":"","summary":"Wake up as a discarded industrial robot. Bring other machines into your squad and help a broken world recover.","poster":"UNIT ZERO","play":"","status":"Concept","alias":""},{"id":"shsea","genre":"Adventure","name":"Sea Dogs: The Shattered Sea","world":"","scene":"","site":"","summary":"Beyond the familiar ports lies a new stretch of ocean. Explore a pirate world filled with hidden dangers.","poster":"","play":"","status":"Concept","alias":"","ratio":1.777,"focus":50},{"id":"slots","genre":"Puzzles","name":"Banx Slots","world":"","scene":"","site":"","summary":"Set the reels spinning and match the symbols in this virtual coin game for adults.","poster":"7  7  7","play":"","status":"Concept","alias":"Virtual slots"}], studio='https://sites.google.com/view/banx-games/', mapUrl='https://banx-infinity.kindsorrel.chatgpt.site/';
+const media=id=>"media/"+id+".webp";</script>
+<script>'use strict';
+const $ = id=>document.getElementById(id);
+const home=$('home'), browse=$('browse'), query=$('q'), list=$('list'), detail=$('detail');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const icon=id=>'<svg aria-hidden="true"><use href="#'+id+'"/></svg>';
+const norm=s=>String(s).normalize('NFKD').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]/g,'');
+const labels=['All','Play now','Lame Gamez','Action','Adventure','Sports','Works','Street','Puzzles','Strategy','Family','Concepts'];
+const shortcuts={'lame-gamez':'Lame Gamez',now:'Play now',...Object.fromEntries(labels.map(word=>[word.toLowerCase().replaceAll(' ','-'),word]))};
+const group=g=>g.genre==='Lame Gamez'?'Lame Gamez':g.genre;
+const byId=new Map(games.map(g=>[g.id,g]));
+function visible(g,cat,search,lame){
+ if(lame && g.genre!=='Lame Gamez')return false;
+ if(cat!=='All' && !(cat==='Play now'&&g.play) && !(cat==='Concepts'&&g.status==='Concept') && !(cat==='In development'&&g.status===cat) && cat!==g.genre)return false;
+ const hay=norm([g.name,g.alias,g.world,g.genre,g.status,g.summary].join(' '));
+ return search.trim().split(/\s+/).every(t=>hay.includes(norm(t)));
+}
+function art(g,large=false){
+ if(g.poster)return '<span class="art poster" aria-hidden="true" data-id="'+g.id+'"><span>'+esc(g.poster)+'</span></span>';
+ const src=media(g.id), featured=['ward','wreck'].includes(g.id), portrait=large&&g.ratio<1&&!featured;
+ if(g.id==='zero')return '<span class="art withLogo"><img alt="" loading="lazy" src="'+src+'"><img class="zeroWord" alt="" src="'+media('zerologo')+'"></span>';
+ return '<span class="art'+(portrait?' portrait':featured?' featuredArt':'')+'" style="--focus:'+g.focus+'%;'+(portrait||featured?"--back:url('"+src+"')":"")+'"><img alt="" '+(large?'':'loading="lazy" ')+'src="'+src+'"></span>';
+}
+function tile(g,shelf){
+ const style=g.play?' on'+(g.id==='zero'?' browser':''):'';
+ const image=art(g);
+ const badge='<span class="tag'+style+'">'+(g.play?icon('play'):'')+esc(g.status)+'</span>';
+ const body=image.slice(0,-7)+badge+'</span><span class="tileName">'+esc(g.name)+'</span>';
+ if(shelf)return '<a class="tile" href="'+esc(g.play)+'" target="_blank" rel="noopener" aria-label="'+esc(g.name+' · '+g.status)+'">'+body+'</a>';
+ return '<button class="tile" type="button" data-game="'+g.id+'" aria-haspopup="dialog" aria-label="'+esc(g.name+' · '+g.status)+'">'+body+'</button>';
+}
+function action(link,title,gold,symbol){
+ return '<a class="btn'+(gold?' gold':'')+'" target="_blank" rel="noopener" href="'+esc(link)+'">'+(symbol?icon(symbol):'')+esc(title)+'</a>';
+}
+function openGame(id){
+ const g=byId.get(id);
+ if(!g)return;
+ let links='';
+ if(g.play)links+=action(g.play,g.id==='zero'?'Play free in browser':'Get it on Google Play',true,'play');
+ if(g.scene)links+=action(mapUrl+'#'+g.scene,'View in Infinity',!g.play,'loop');
+ if(g.site)links+=action(studio+g.site,'Game page',!links);
+ if(!links)links=action(mapUrl+(g.genre==='Lame Gamez'?'#Suburb':''),g.genre==='Lame Gamez'?'Explore Lame Gamez in Infinity':'Explore the Infinity map',false,'map');
+ $('inside').innerHTML=art(g,true)+'<div class="details"><div class="meta">'+esc(group(g))+' &nbsp;·&nbsp; '+esc(g.status)+'</div><h2 id="gameName">'+esc(g.name)+'</h2><p>'+esc(g.summary)+'</p><div class="actions">'+links+'</div></div>';
+ detail.showModal();detail.scrollTop=0;
+}
+let category='All',lame=false,current='';
+function render(){
+ const result=games.filter(g=>visible(g,category,query.value,lame));
+ $('count').textContent=result.length+(result.length===1?' game':' games');
+ $('empty').hidden=!!result.length;
+ list.innerHTML=result.map(g=>tile(g,false)).join('');
+ document.querySelectorAll('#filters button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===category)));
+}
+function choose(cat){
+ category=cat;
+ const hash=(lame?'#lame-gamez':'#games')+(cat==='All'?'':'/'+cat.toLowerCase().replaceAll(' ','-'));
+ try{history.replaceState(null,'',hash)}catch{}
+ render();
+}
+function route(){
+ const [key,slug]=location.hash.slice(1).split('/');
+ const tab=['games','lame-gamez'].includes(key)?key:'home';
+ lame=tab==='lame-gamez';
+ if(detail.open)detail.close();
+ home.hidden=tab!=='home'; browse.hidden=!home.hidden;
+ for(const a of document.querySelectorAll('[data-tab]')){
+   if(a.dataset.tab===tab)a.setAttribute('aria-current','page');
+   else a.removeAttribute('aria-current');
+ }
+ const heading=lame?'Lame Gamez':'All games';
+ document.title=tab==='home'?'Banx Games | Western Australia':heading+' | Banx Games';
+ if(home.hidden){
+   $('lameBanner').hidden=!lame;
+   $('sectionTitle').textContent=lame?'The line-up':heading;
+   query.placeholder=lame?'Search Lame Gamez':'Find a game';
+   const opts=lame?['All','Play now','In development','Concepts']:labels;
+   const requested=slug==='in-development'?'In development':shortcuts[slug];
+   category=opts.includes(requested)?requested:'All';
+   query.value='';
+   $('filters').innerHTML=opts.map(opt=>'<button type="button" data-filter="'+opt+'">'+opt+'</button>').join('');
+   render();
+ }
+ if(key!=='main'){window.scrollTo(0,0);if(current)$('main').focus({preventScroll:true})}
+ current=tab;
+}
+$('live').innerHTML=games.filter(g=>g.play).map(g=>tile(g,true)).join('');
+$('total').textContent=games.length;
+$('filters').addEventListener('click',ev=>{const button=ev.target.closest('[data-filter]');if(button)choose(button.dataset.filter)});
+list.addEventListener('click',ev=>{const el=ev.target.closest('[data-game]');if(el)openGame(el.dataset.game)});
+$('reset').addEventListener('click',()=>{query.value='';choose('All');query.focus()});
+$('closeGame').addEventListener('click',()=>detail.close());
+detail.addEventListener('click',ev=>{if(ev.target!==detail)return;const r=detail.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)detail.close()});
+detail.addEventListener('close',()=>{$('inside').replaceChildren()});
+query.addEventListener('input',render);
+window.addEventListener('hashchange',route);
+document.querySelector('.skip').addEventListener('click',ev=>{ev.preventDefault();$('main').focus()});
+document.querySelectorAll('footer a[href^="https:"]').forEach(a=>{a.target='_blank';a.rel='noopener'});
+route();
+</script>
+</body></html>
