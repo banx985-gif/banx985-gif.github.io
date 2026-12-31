@@ -23,7 +23,19 @@
     const expand = modal.querySelector('.drawExpand');
     const direct = modal.querySelector('.drawDirect');
     const back = modal.querySelector('.drawBack');
-    modal.querySelector('strong').textContent = title;
+    const heading = modal.querySelector('strong');
+    heading.textContent = title;
+    const favicon = slug === 'infinity-studio' && document.querySelector('link[rel="icon"]');
+    const previousIcon = favicon && favicon.getAttribute('href');
+    const studioIcon = '/media/infinity-studio-brush.png';
+    if (slug === 'infinity-studio') {
+      const mark = document.createElement('img');
+      mark.className = 'studioBarIcon';
+      mark.src = studioIcon;
+      mark.alt = '';
+      mark.width = mark.height = 32;
+      heading.before(mark);
+    }
     direct.href = url;
     direct.title = 'Open ' + title + ' separately if it does not load here';
     frame.title = title;
@@ -51,6 +63,7 @@
     expand.addEventListener('click', toggle);
     back.addEventListener('click', () => modal.close());
     modal.addEventListener('close', () => {
+      if (favicon && previousIcon) favicon.setAttribute('href', previousIcon);
       if (full()) toggle();
       document.documentElement.classList.remove('drawingActive');
     });
@@ -58,6 +71,7 @@
     // Keep each canvas mounted when switching apps to preserve work in progress.
     return () => {
       modal.showModal();
+      if (favicon) favicon.setAttribute('href', studioIcon);
       document.documentElement.classList.add('drawingActive');
       sync();
       if (!full()) toggle();

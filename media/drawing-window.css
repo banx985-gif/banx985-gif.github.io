@@ -1,4 +1,7 @@
 /* Full-window drawing, with a separate direct link for top-level browsing. */
+.studioToolIcon{float:right;width:clamp(52px,12vw,72px);height:auto;margin:0 0 .5rem .75rem;border-radius:22%}
+.drawingBar .studioBarIcon{flex:none;border-radius:22%;display:block}
+@media(max-width:345px){.drawingBar .studioBarIcon{display:none}}
 html.drawingActive{overflow:hidden}
 button[data-drawing]{display:inline-flex;align-items:center;gap:.45rem;padding:0 .8rem;min-height:44px;margin:.25rem 0;border-radius:12px;color:#171136;background:#65f4fb;border:0;font:700 1rem/1.2 DM,sans-serif;cursor:pointer}
 button[data-drawing]:hover,button[data-drawing]:focus-visible{background:#ffe045}
