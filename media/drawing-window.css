@@ -1,0 +1,20 @@
+/* Full-window drawing, with a separate direct link for top-level browsing. */
+html.drawingActive{overflow:hidden}
+button[data-drawing]{display:inline-flex;align-items:center;gap:.45rem;padding:0 .8rem;min-height:44px;margin:.25rem 0;border-radius:12px;color:#171136;background:#65f4fb;border:0;font:700 1rem/1.2 DM,sans-serif;cursor:pointer}
+button[data-drawing]:hover,button[data-drawing]:focus-visible{background:#ffe045}
+button[data-drawing][hidden],.drawingWindow [hidden]{display:none!important}
+.drawGrid .drawCard{display:flex;align-items:center;isolation:isolate;position:relative;gap:clamp(.75rem,1.8vw,1.4rem);padding:clamp(1rem,2.2vw,1.9rem);border:1px solid #60dcff60;border-radius:20px;background:radial-gradient(ellipse at left,#295ca9,transparent 65%),linear-gradient(118deg,#243578,#1c204e);box-shadow:inset 0 2px #ffffff1f,0 5px #06051c;min-height:158px}
+.drawGrid .drawCard+.drawCard{background:radial-gradient(ellipse at left,#773bb0,transparent 65%),linear-gradient(120deg,#462481,#261a50);border-color:#c497ff70}
+.drawCard:focus-within,.drawCard:hover{border-color:#ffe045}
+.drawActions{display:flex;gap:.25rem 1rem;align-items:center;flex-wrap:wrap}
+.drawGrid .drawActions a{color:#ffe045;display:inline-flex;align-items:center;min-height:44px}
+.drawGrid .drawActions a:after{content:"";position:absolute;inset:0;border-radius:20px}
+.drawGrid .drawActions button{position:relative;z-index:1}
+dialog.drawingWindow{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;border:0;border-radius:0;margin:0;padding:0;background:#100d2b;color:white;overflow:hidden}
+.drawingStage{width:100%;height:100%;height:100dvh;display:flex;flex-direction:column;background:#100d2b;box-sizing:border-box;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.drawingBar{display:flex;align-items:center;gap:.25rem;background:#100d2b;padding:0 .25rem}
+.drawingBar strong{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:1rem}
+.drawingBar button,.drawingBar a{display:inline-flex;align-items:center;justify-content:center;flex:none;background:none;color:#69f9fb;cursor:pointer;padding:0 .65rem;min-height:44px;min-width:44px;border:none;border-radius:6px;font:700 1rem/1.2 DM,Arial,sans-serif;text-decoration:none}
+.drawingBar button:hover,.drawingBar a:hover{color:#ffe045;background:#332d5c}
+.drawingWindow iframe{width:100%;flex:1 1 0;min-height:0;display:block;border:0;background:#fff}
+@media(max-width:425px){.drawingBar strong{visibility:hidden}.drawGrid .drawCard{align-items:flex-start}.drawGrid .drawActions{gap:0 .8rem}}
