@@ -268,6 +268,23 @@ footer summary{color:var(--aqua);margin:.6rem 0 0;width:fit-content}
  header{position:static}.head{height:72px;display:flex}.head nav{width:auto}.brand{width:80px}.head .help{margin:0 4px;width:32px}
 }
 .brand{grid-template-columns:minmax(0,1fr)}.brand img{min-width:0}
+
+/* Free drawing apps */
+nav .createArt{color:#ffc75d}
+.drawGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem}
+.drawGrid a{display:flex;align-items:center;isolation:isolate;position:relative;gap:clamp(.75rem,1.8vw,1.4rem);padding:clamp(1rem,2.2vw,1.9rem);border:1px solid #60dcff60;border-radius:20px;background:radial-gradient(ellipse at left,#295ca9,transparent 65%),linear-gradient(118deg,#243578,#1c204e);box-shadow:inset 0 2px #ffffff1f,0 5px #06051c;min-height:158px}
+.drawGrid a+a{background:radial-gradient(ellipse at left,#773bb0,transparent 65%),linear-gradient(120deg,#462481,#261a50);border-color:#c497ff70}
+.drawGrid .toolArt{flex:none;width:clamp(68px,9vw,128px);height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 6px 3px #110b334d)}
+.drawGrid .studioMark{background:radial-gradient(#cec3f3 1px,transparent 1.1px) center/11px 11px,#f2efff;border-radius:26%;padding:10px;transform:rotate(-7deg)}
+.drawGrid h3{font:700 clamp(1.65rem,2.5vw,2.3rem)/1.05 ImpactBanx,Impact,sans-serif;text-transform:uppercase;margin:0}
+.drawGrid p{margin:.52rem 0 .75rem;line-height:1.4;color:#eeeaff;font-size:1rem}
+.drawGrid strong{display:inline-block;font:700 1.12rem/1.25 Narrow,Impact,sans-serif;color:var(--gold);letter-spacing:.03em;text-transform:uppercase}
+.drawGrid a:hover,.drawGrid a:focus-visible{border-color:var(--gold)}
+@media(max-width:1070px){.head nav a{padding-inline:clamp(.32rem,1vw,.65rem);font-size:1.04rem}.head nav{gap:.16rem}}
+@media(max-width:890px){.head nav svg{display:none}.drawGrid{gap:1rem;grid-template-columns:1fr}.drawGrid a{min-height:0}.drawGrid .toolArt{width:clamp(72px,16vw,110px)}}
+@media(max-width:685px){.head nav a{padding-inline:.22rem;font-size:clamp(.91rem,2.8vw,1rem)}}
+@media(max-width:575px){.head nav a{font-size:clamp(.8rem,3.72vw,1.1rem);padding-inline:.21rem}.head nav{gap:0}.drawShelf .bar{gap:.4rem}.drawShelf .bar h2{font-size:clamp(1.52rem,6.7vw,1.85rem)}.drawShelf .bar a{font-size:.98rem}.drawGrid p{margin:.4rem 0 .55rem}}
+@media(max-width:460px) and (orientation:landscape){.head nav{overflow:auto;justify-content:flex-start}}
 </style>
 <!--
 Copyright 2017 The Barlow Project Authors (https://github.com/jpt/barlow)
@@ -478,6 +495,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <a href="#games" data-tab="games"><svg><use href="#game"/></svg>All games</a>
 <a href="#lame-gamez" data-tab="lame-gamez">Lame Gamez</a>
 <a href="https://banx-infinity.kindsorrel.chatgpt.site/" class="infn" target="_blank" rel="noopener"><svg><use href="#loop"/></svg>Infinity</a>
+<a class="createArt" href="https://banx-free-drawing.kindsorrel.chatgpt.site/" aria-label="Free drawing apps">Draw</a>
 </nav>
 <a href="/support/" class="help" aria-label="Player support and privacy"><svg><use href="#help"/></svg><span>Support</span></a>
 </div></header>
@@ -509,6 +527,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div class="bar"><h2><svg><use href="#play"/></svg>Play now</h2><a href="#games">All games <span id="total"></span></a></div>
 <div class="grid live" id="live"><a class="tile" href="https://play.google.com/store/apps/details?id=com.banxgames.duckinghell"><span class="tileName">Ducking Hell</span></a><a class="tile" href="https://play.google.com/store/apps/details?id=com.banxgames.wrecktane"><span class="tileName">WRECKTANE</span></a><a class="tile" href="https://play.google.com/store/apps/details?id=com.banxgames.wardlight"><span class="tileName">Wardlight Hospital</span></a><a class="tile" href="https://banx985-gif.github.io/scrapcore-zero/"><span class="tileName">SCRAPCORE: ZERO</span></a></div>
 </section>
+<section class="wrap drawShelf" aria-labelledby="drawTitle">
+<div class="bar"><h2 id="drawTitle">Free drawing apps</h2><a href="https://banx-free-drawing.kindsorrel.chatgpt.site/">Drawing hub</a></div>
+<div class="drawGrid">
+<a href="https://banx-free-drawing.kindsorrel.chatgpt.site/colour-club/"><img class="toolArt" src="https://banx-free-drawing.kindsorrel.chatgpt.site/colour-club/media/mascot.webp" width="128" height="128" alt="" loading="lazy" referrerpolicy="no-referrer"><div><h3>Colour Club Mini</h3><p>150 colouring pages, 20 paint-by-numbers pictures and a rainbow scratch pad.</p><strong>Start colouring</strong></div></a>
+<a href="https://banx-free-drawing.kindsorrel.chatgpt.site/infinity-studio/"><img class="toolArt studioMark" src="https://banx-free-drawing.kindsorrel.chatgpt.site/infinity-studio/infinity.svg" width="128" height="128" alt="" loading="lazy" referrerpolicy="no-referrer"><div><h3>Infinity Studio</h3><p>Sketch on a blank canvas. Zoom into the tiniest detail and keep drawing.</p><strong>Open sketchbook</strong></div></a>
+</div></section>
 <section class="wrap promo">
 <a href="#lame-gamez" class="band">
 <img class="bandPic" src="media/ring.webp" loading="lazy" alt="Bill ducks between two flying boxing gloves">
@@ -548,6 +572,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <a href="#games">All games</a>
 <a href="#games/works">Works collection</a>
 <a href="/app-tools/">App tools</a>
+<a href="https://banx-free-drawing.kindsorrel.chatgpt.site/">Free drawing apps</a>
 <a href="/support/">Support &amp; privacy</a>
 <a href="https://play.google.com/store/apps/dev?id=8842763382083083476">Google Play</a>
 <a href="https://www.instagram.com/banx_games/">Instagram</a>
