@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102a32">
+<meta name="author" content="banx85 — Banx Games">
+<meta name="banx.signature" content="Banx Games — made by banx85 (Banxc). © 2027 Banx Games. All rights reserved.">
+<title>Trail to Sky Australia | Banx Games</title>
+<meta name="description" content="Hike Bluff Knoll, explore Karijini and the Bungle Bungles, or launch from the summit in a wingsuit. Play free on phone or PC.">
+<link rel="canonical" href="https://banx985-gif.github.io/trail-to-sky/">
+<meta property="og:title" content="Trail to Sky Australia | Banx Games">
+<meta property="og:description" content="Hike Bluff Knoll, explore Karijini and the Bungle Bungles, or launch from the summit in a wingsuit. Play free on phone or PC.">
+<meta property="og:image" content="https://banx985-gif.github.io/trail-to-sky/logo.png">
+<meta property="og:url" content="https://banx985-gif.github.io/trail-to-sky/">
+<meta property="og:type" content="website">
+<link rel="icon" href="./app192.png">
+<link rel="apple-touch-icon" href="./app180.png">
+<link rel="manifest" href="./app.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trail to Sky">
+<link rel="preconnect" href="https://banx-bluff-knoll-hike-and-fly.kindsorrel.chatgpt.site">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#09232b;color:#fffaf0;font:600 1rem system-ui,sans-serif}
+main,iframe{position:absolute;inset:0;width:100%;height:100%;height:100dvh;border:0}
+main{display:grid;place-items:center;align-content:center;gap:16px;text-align:center;padding:1.1rem;background:radial-gradient(ellipse at 50% 38%,#1a5254,#0e333a 52%,#081f28)}
+main img{width:min(80vw,360px);height:auto;max-height:42vh;object-fit:contain}
+main p{margin:0}
+a{color:#9ef2dc}
+.track{height:10px;width:min(80vw,360px);border-radius:10px;overflow:hidden;background:#09232b;box-shadow:0 0 0 1px #93e0d55e}
+.track:after{content:"";display:block;height:100%;width:41%;background:linear-gradient(90deg,transparent,#55dec5,#ffdd8b,transparent);transform:translateX(72%);animation:light 1.6s linear infinite}
+@keyframes light{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media(prefers-reduced-motion:reduce){.track:after{animation:none}}
+#retry{position:fixed;z-index:1;bottom:max(15px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;text-align:center;border-radius:12px;background:#102e35;padding:12px 18px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main id="launch">
+ <img src="logo.png" width="960" height="480" alt="Trail to Sky Australia">
+ <div class="track" role="progressbar" aria-label="Opening the game"></div>
+ <p role="status">Opening the map…</p>
+ <noscript>Enable JavaScript to play. <a href="/">Back to Banx Games</a></noscript>
+</main>
+<a id="retry" hidden href="https://banx-bluff-knoll-hike-and-fly.kindsorrel.chatgpt.site/">Taking a while? Open the game directly</a>
+<script>
+const splash=document.getElementById('launch'),retry=document.getElementById('retry');
+const frame=document.createElement('iframe');
+frame.title='Trail to Sky Australia';
+frame.allow='fullscreen; autoplay';
+frame.allowFullscreen=true;
+frame.referrerPolicy='no-referrer';
+const pending=setTimeout(()=>{retry.hidden=false},15000);
+frame.addEventListener('load',()=>{
+ clearTimeout(pending);
+ retry.hidden=true;
+ splash.hidden=true;
+},{once:true});
+frame.src=retry.href;
+document.body.append(frame);
+</script>
+</body>
+</html>
